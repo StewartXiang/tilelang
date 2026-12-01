@@ -20,6 +20,14 @@ class PassConfigKey(str, Enum):
     Supported by pass_configs in tilelang.compile and both @tilelang.jit modes.
     """
 
+    TL_PTO_RELAXED_MINMAX = "tl.pto.relaxed_minmax"
+    """Use direct PTO floating-point Min/Max instructions. Default: True.
+
+    Allows assuming no NaN and ignoring signed zero. False uses ordered
+    comparison and selection, choosing the original right operand on ties or
+    unordered comparisons. Integer Min/Max always uses direct instructions.
+    """
+
     # TileLang specific configs: TL_XX
 
     TL_SIMPLIFY = "tl.Simplify"
